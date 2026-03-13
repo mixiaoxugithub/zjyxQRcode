@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>动态参数展示</title>
+</head>
+<body>
+  <!-- 用于显示参数的容器 -->
+  <div id="param-display">
+    正在加载...
+  </div>
+
+  <script>
+    // 1. 获取当前页面的URL
+    const url = new URL(window.location.href);
+    // 2. 从URL中提取名为 'code' 的参数
+    const code = url.searchParams.get('code');
+    // 3. 将参数值显示在页面上
+    const displayElement = document.getElementById('param-display');
+    if (code) {
+      displayElement.textContent = code;
+    } else {
+      displayElement.textContent = '未找到 "code" 参数';
+    }
+  </script>
+</body>
+</html>
